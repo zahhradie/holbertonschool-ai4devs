@@ -22,3 +22,8 @@
 **Intended Behavior**: Calculate the numeric average of scores in a list.
 **Issue Type**: Misuse of data types.
 **Notes**: List elements are strings (`"80"`, `"90"`, `"70"`, `"100"`) instead of integers, causing a `TypeError` during addition.
+
+## Bug 6 – bug6.js
+**Intended Behavior**: Calculate the average of numeric scores and handle an empty array without crashing.
+**Issue Type**: Runtime exception.
+**Notes**: Passing an empty array triggers an unhandled `Error` (runtime exception) instead of returning `0` or `null`.
