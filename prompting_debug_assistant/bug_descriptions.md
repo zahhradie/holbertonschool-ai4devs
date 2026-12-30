@@ -19,9 +19,9 @@
 **Notes**: `start_index` adds `+ 1`, skipping the first expected element and failing when `n == len(items)`.
 
 ## Bug 5 – bug5.py
-**Intended Behavior**: Calculate the numeric average of scores in a list.
-**Issue Type**: Misuse of data types.
-**Notes**: List elements are strings (`"80"`, `"90"`, `"70"`, `"100"`) instead of integers, causing a `TypeError` during addition.
+**Intended Behavior**: Count how many students passed (score >= passing_mark) and how many failed.
+**Issue Type**: Logical error.
+**Notes**: Uses `>` instead of `>=`, so students with a score equal to `passing_mark` are counted as failed.
 
 ## Bug 6 – bug6.js
 **Intended Behavior**: Calculate the average of numeric scores and handle an empty array without crashing.
