@@ -1,12 +1,23 @@
-def calculate_average(scores):
-    total = 0
+def count_passing_students(scores, passing_mark):
+    passed_count = 0
+    failed_count = 0
 
     for score in scores:
-        total = total + score
+        if score > passing_mark:
+            passed_count = passed_count + 1
+        else:
+            failed_count = failed_count + 1
 
-    return total / len(scores)
+    return passed_count, failed_count
 
-student_scores = ["80", "90", "70", "100"]
-result = calculate_average(student_scores)
 
-print("Student average is:", result)
+def main():
+    student_scores = [50, 60, 75, 80, 90, 40]
+    passing_grade = 60
+
+    passed, failed = count_passing_students(student_scores, passing_grade)
+    print("Passed:", passed)
+    print("Failed:", failed)
+
+
+main()
