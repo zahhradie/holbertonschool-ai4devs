@@ -8,4 +8,5 @@ def calculate_average(scores):
 
 student_scores = ["80", "90", "70", "100"]
 result = calculate_average(student_scores)
+
 print("Student average is:", result)
