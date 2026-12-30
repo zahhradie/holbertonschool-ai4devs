@@ -10,7 +10,6 @@ def count_passing_students(scores, passing_mark):
 
     return passed_count, failed_count
 
-
 def main():
     student_scores = [50, 60, 75, 80, 90, 40]
     passing_grade = 60
@@ -18,6 +17,5 @@ def main():
     passed, failed = count_passing_students(student_scores, passing_grade)
     print("Passed:", passed)
     print("Failed:", failed)
-
 
 main()
