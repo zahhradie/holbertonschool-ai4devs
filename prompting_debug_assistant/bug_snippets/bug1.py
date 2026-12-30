@@ -1,20 +1,13 @@
-def find_max(numbers):
-    if len(numbers) == 0:
-        return None
+# Bug 1: Off-by-one error
 
-    max_val = numbers[0]
-    for num in numbers
-        if num > max_val:
-            max_val = num
+def get_last_items(items, n):
+    """Return the last n items from a list."""
+    if n <= 0:
+        return []
 
-    return max_val
+    start = len(items) - n
+    return items[start + 1:]
 
 
-nums = [12, 45, 7, 89, 23]
-print("Maximum value is:", find_max(nums))
-
-negative_nums = [-8, -3, -15]
-print("Maximum value is:", find_max(negative_nums))
-
-empty_nums = []
-print("Maximum value is:", find_max(empty_nums))
+numbers = [10, 20, 30, 40, 50]
+print(get_last_items(numbers, 3))
