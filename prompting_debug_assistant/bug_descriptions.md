@@ -19,7 +19,7 @@
 **Notes**: `start_index` adds `+ 1`, skipping the first expected element and failing when `n == len(items)`.
 
 ## Bug 5 – bug5.py
-**Intended Behavior**: Count how many students passed (score >= passing_mark) and how many failed.
+**Intended Behavior**: Count how many students passed (`score >= passing_mark`) and how many failed.
 **Issue Type**: Logical error.
 **Notes**: Uses `>` instead of `>=`, so students with a score equal to `passing_mark` are counted as failed.
 
