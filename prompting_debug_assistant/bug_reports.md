@@ -1,46 +1,51 @@
-# Bug Reports
+# Structured Bug Reports
 
 ## Bug Report – bug1.py
-- **Summary**: Off-by-one error in list slicing; one item was missing from the result.
-- **Root Cause**: `items[start + 1:]` skipped the first expected item.
-- **Before**: `return items[start + 1:]`
-- **After**: `return items[-n:]`
-- **Resolution (AI-generated)**: Used a negative slice, which also handles `n` larger than the list.
-- **Manual Edits**: None beyond applying the AI suggestion.
-- **Lesson Learned**: Test edge cases such as `n` equal to or larger than the list length.
+
+- **File Name:** bug1.py
+- **Summary:** The function did not return the correct last n elements of a list because of an off-by-one error.
+- **Root Cause:** The starting index was calculated correctly, but `start + 1` skipped the first requested element.
+- **Resolution:**
+  - **AI Suggestion:** Remove the unnecessary `+ 1` from the slicing operation.
+  - **Manual Edit:** Updated the return statement to use `items[start:]`.
+- **Lessons Learned:** List slicing requires careful index calculations. Testing with different list sizes helps identify off-by-one errors.
 
 ## Bug Report – bug2.py
-- **Summary**: The program crashed when averaging an empty list.
-- **Root Cause**: `len(numbers)` was 0, causing `ZeroDivisionError`.
-- **Before**: `average = total / count` with no check
-- **After**: `if not numbers: raise ValueError(...)`
-- **Resolution (AI-generated)**: Added an empty-list check with a clear error message.
-- **Additional Change**: `main()` catches the `ValueError`, so the script exits cleanly.
-- **Lesson Learned**: Validate input before dividing.
+
+- **File Name:** bug2.py
+- **Summary:** The average calculation failed when the input list was empty.
+- **Root Cause:** The function attempted to divide the sum by the number of elements, which was zero for an empty list.
+- **Resolution:**
+  - **AI Suggestion:** Check whether the list is empty before performing the division.
+  - **Manual Edit:** Added handling for empty input to prevent division by zero.
+- **Lessons Learned:** Always validate input data before performing mathematical operations. Empty collections are important edge cases.
 
 ## Bug Report – bug3.js
-- **Summary**: The discount increased the price.
-- **Root Cause**: The discount was added instead of subtracted.
-- **Before**: `const finalPrice = price + discount;`
-- **After**: `const finalPrice = price - discount;`
-- **Resolution (AI-generated)**: Replaced `+` with `-`.
-- **Manual Edits**: None.
-- **Lesson Learned**: Code can run without errors and still give wrong results, so compare output with expected values.
+
+- **File Name:** bug3.js
+- **Summary:** The discount calculation produced an incorrect final price.
+- **Root Cause:** The discount amount was added to the original price instead of being subtracted.
+- **Resolution:**
+  - **AI Suggestion:** Subtract the discount amount from the original price.
+  - **Manual Edit:** Corrected the calculation to apply the discount properly.
+- **Lessons Learned:** Mathematical operators can significantly change program behavior. Test calculations with known expected results.
 
 ## Bug Report – bug4.js
-- **Summary**: Prices were joined as text instead of summed.
-- **Root Cause**: `total` was initialized as the string `"0"`.
-- **Before**: `let total = "0";`
-- **After**: `let total = 0;`
-- **Resolution (AI-generated)**: Initialized `total` as a number.
-- **Manual Edits**: None.
-- **Lesson Learned**: Check variable types, because JavaScript converts them silently.
+
+- **File Name:** bug4.js
+- **Summary:** The program calculated an incorrect total because values were treated as strings.
+- **Root Cause:** The addition operator performed string concatenation instead of numeric addition.
+- **Resolution:**
+  - **AI Suggestion:** Convert string values into numbers before calculating the total.
+  - **Manual Edit:** Updated the calculation to use numeric values instead of string concatenation.
+- **Lessons Learned:** JavaScript allows implicit type conversion, which can cause unexpected results. Explicit type conversion improves reliability.
 
 ## Bug Report – bug5.c
-- **Summary**: The program did not compile.
-- **Root Cause**: A semicolon was missing after the multiplication.
-- **Before**: `int result = number * number`
-- **After**: `int result = number * number;`
-- **Resolution (AI-generated)**: Added the semicolon.
-- **Manual Edits**: None.
-- **Lesson Learned**: Read compiler errors carefully; they often point to the line at or just after the mistake.
+
+- **File Name:** bug5.c
+- **Summary:** The C program contained a syntax error and could not compile.
+- **Root Cause:** A semicolon was missing after the variable declaration and multiplication expression.
+- **Resolution:**
+  - **AI Suggestion:** Add the missing semicolon at the end of the statement.
+  - **Manual Edit:** Added the missing semicolon to correct the syntax.
+- **Lessons Learned:** C requires semicolons at the end of statements. Careful syntax checking helps prevent compilation errors.
